@@ -1,0 +1,16 @@
+.env
+node_modules
+prototype
+*.db*
+dist
+.git
+tls/
+issuer/
+
+.env.*
+*.pem
+*.cer
+*.key
+*.sqlite*
+every.json
+/every

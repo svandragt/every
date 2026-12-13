@@ -1,0 +1,15 @@
+node_modules/
+.env
+schedule.json*
+dist/
+*.db*
+tls/
+issuer/
+
+.env.*
+*.pem
+*.cer
+*.key
+*.sqlite*
+every.json
+/every

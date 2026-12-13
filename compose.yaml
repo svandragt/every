@@ -1,0 +1,14 @@
+services:
+  every:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${EVERY_PORT:-8787}:8787"
+    environment:
+      EVERY_CODE: ${EVERY_CODE:?Set EVERY_CODE in .env}
+      TZ: ${TZ:-UTC}
+      NTFY_TOKEN: ${NTFY_TOKEN:-}
+    volumes:
+      - data:/data
+volumes:
+  data:
