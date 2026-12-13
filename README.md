@@ -73,6 +73,21 @@ Protect the backup and save `.env` separately. Settings also offers a JSON expor
 
 To update, back up first, then run `git pull --ff-only` and `docker compose up -d --build`. Check startup with `docker compose logs --tail 30 every`.
 
+### Deploying to a separate Compose directory
+
+For a running installation with private configuration, run these commands from the Git checkout on the Docker host. Substitute the existing deployment directory and Compose project name.
+
+```sh
+git pull --ff-only
+./deploy.sh "$HOME/apps/every-app" every HEAD
+```
+
+The Linux script requires Bash, flock, curl, tar and Docker Compose. It expects the standard project image and named data volume, a localhost port, and an existing compose.yaml and .env. Shell variables override .env, so clear any development overrides first.
+
+Only committed files from the selected revision enter the build. The script briefly stops Every to copy /data into a private, timestamped directory under a sibling PROJECT-backups directory. It then starts the app and checks the local homepage. Other services and deployment files stay in place. Use the script for future updates because rebuilding in the deployment directory would use its old source files.
+
+If activation fails, the script attempts to restart the previous image. To redeploy a known good commit, replace HEAD with its SHA. Neither operation reverses database changes. Keep off-host backups and manage retention separately.
+
 ## Development
 
 Use Go 1.25 or newer, a C compiler with CGO enabled, Node.js 24 and npm. Go embeds the built frontend, so build it before compiling or running Go.

@@ -1,0 +1,1 @@
+Commit changes on a branch and open a pull request. Wait for Cubic review, address findings and merge once checks pass. After merging, deploy the merged main revision using the separate Compose directory workflow in README.md. Verify the live HTTPS endpoint. Keep private deployment paths, credentials and configuration out of Git.
