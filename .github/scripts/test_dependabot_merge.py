@@ -82,7 +82,7 @@ class EligibilityTest(unittest.TestCase):
                 self.jobs = jobs
                 self.assertFalse(self.is_eligible())
 
-    def test_image_workflow_rename_or_partial_file_list_stays_manual(self):
+    def test_image_workflow_or_rename_stays_manual(self):
         self.assertTrue(self.with_updates("minor"))
         for entry in (
             {"filename": "Dockerfile", "status": "modified"},
@@ -92,6 +92,9 @@ class EligibilityTest(unittest.TestCase):
             with self.subTest(entry=entry):
                 self.files[0] = entry
                 self.assertFalse(self.is_eligible())
+
+    def test_partial_file_list_stays_manual(self):
+        self.assertTrue(self.with_updates("minor"))
         self.files.pop()
         self.assertFalse(self.is_eligible())
 
