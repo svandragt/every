@@ -6,7 +6,7 @@ COPY index.html vite.config.js ./
 COPY src src
 COPY public public
 RUN npm run build
-FROM golang:1.25-bookworm AS build
+FROM golang:1.27-bookworm AS build
 WORKDIR /app
 COPY go.* ./
 RUN go mod download
