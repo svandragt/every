@@ -1,0 +1,29 @@
+name: Merge eligible Dependabot updates
+on:
+  workflow_run:
+    workflows: [Tests]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  merge:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.actor.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+      pull-requests: read
+    steps:
+      # The merge job has write access and only runs code from the default branch.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+      - run: python3 -B .github/scripts/test_dependabot_merge.py
+      - run: python3 -B .github/scripts/dependabot_merge.py
+        env:
+          GH_TOKEN: ${{ github.token }}
